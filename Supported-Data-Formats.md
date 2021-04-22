@@ -39,4 +39,53 @@ String Attribute Enum Type: `Flowtuple3AttributeStr`
 
 ## Flowtuple 4
 
+For more details on the flowtuple4 format, see https://github.com/CAIDA/corsaro3/wiki/Flowtuple-Formats
+
+Module: `pyavro_stardust.flowtuple4`
+
+Reader Class: `AvroFlowtuple4Reader`
+
+Record Class: `AvroFlowtuple4`
+
+### Attributes
+
+Numeric Attribute Enum Type: `Flowtuple4AttributeNum`
+
+String Attribute Enum Type: `Flowtuple4AttributeStr`
+
+| Attribute ID | Dict Key | Type | Notes |
+| ------------ | -------- | ---- | ----- |
+| ATTR_FT4_TIMESTAMP | `timestamp` | Numeric | Timestamp of the interval this flowtuple was observed in |
+| ATTR_FT4_SRC_IP | `src_ip` | Numeric | Source IP address, as a 32 bit integer |
+| ATTR_FT4_DST_NET | `dst_net` | Numeric | Destination IP network, as a 32 bit integer |
+| ATTR_FT4_DST_PORT | `dst_port` | Numeric | Destination port for TCP/UDP flows, Type and Code for ICMP flows (as a 16 bit integer) |
+| ATTR_FT4_PROTOCOL | `protocol` | Numeric | Transport protocol |
+| ATTR_FT4_PKT_COUNT | `packets` | Numeric | Number of packets that matched this flowtuple |
+| ATTR_FT4_UNIQ_DST_IPS | `uniq_dst_ips` | Numeric | Number of unique destination IP addresses seen for this flowtuple |
+| ATTR_FT4_UNIQ_PKT_SIZES | `uniq_pkt_sizes` | Numeric | Number of unique packet sizes seen for this flowtuple |
+| ATTR_FT4_UNIQ_TTLS | `uniq_ttls` | Numeric | Number of unique IP TTLs seen for this flowtuple |
+| ATTR_FT4_UNIQ_SRC_PORTS | `uniq_src_ports` | Numeric | Number of unique TCP/UDP source ports seen for this flowtuple |
+| ATTR_FT4_UNIQ_TCP_FLAGS | `uniq_tcp_flags` | Numeric | Number of unique TCP flag combinations seen for this flowtuple |
+| ATTR_FT4_FIRST_SYN_LEN | `first_syn_len` | Numeric | Size of the TCP header of the first observed SYN packet for this flowtuple |
+| ATTR_FT4_FIRST_TCP_RWIN | `first_tcp_rwin` | Numeric | Announced receive window size in the first observed SYN packet for this flowtuple |
+| ATTR_FT4_ASN | `asn` | Numeric | ASN that the source IP address corresponded to, according to `prefix2asn` data |
+| ATTR_FT4_MAXMIND_CONTINENT | `maxmind_continent` | String | Geo-location of the source IP address, according to Maxmind (continent level) |
+| ATTR_FT4_MAXMIND_COUNTRY | `maxmind_country` | String | Geo-location of the source IP address, according to Maxmind (country level) |
+| ATTR_FT4_NETACQ_CONTINENT | `netacq_continent` | String | Geo-location of the source IP address, according to Netacuity (continent level) |
+| ATTR_FT4_NETACQ_COUNTRY | `netacq_country` | String | Geo-location of the source IP address, according to Netacuity (country level) |
+| ATTR_FT4_COMMON_PKT_SIZES | `common_pkt_sizes` | Numeric Array | Commonly observed IP packet sizes for this flowtuple |
+| ATTR_FT4_COMMON_PKT_SIZE_FREQS | N/A | Numeric Array | Frequencies of each of the common IP packet sizes |
+| ATTR_FT4_COMMON_TTLS | `common_ttls` | Numeric Array | Commonly observed IP TTLs for this flowtuple |
+| ATTR_FT4_COMMON_TTL_FREQS | N/A | Numeric Array | Frequencies of each of the common IP TTLs |
+| ATTR_FT4_COMMON_SRC_PORTS | `common_src_ports` | Numeric Array | Commonly observed TCP/UDP source ports for this flowtuple |
+| ATTR_FT4_COMMON_SRC_PORT_FREQS | N/A | Numeric Array | Frequencies of each of the common TCP/UDP source ports |
+| ATTR_FT4_COMMON_TCP_FLAGS | `common_tcp_flags` | Numeric Array | Commonly observed TCP flags combinations for this flowtuple, expressed as an 8-bit integer |
+| ATTR_FT4_COMMON_TCP_FLAG_FREQS | N/A | Numeric Array | Frequencies of each of the commonly observed TCP flag combinations |
+
+### Notes
+
+ * the `asDict()` method takes an additional optional parameter (`needarrays`). If set to 0, the resulting dictionary will NOT include the numeric arrays for the various "common" fields. This can greatly improve performance if you are using `asDict()` but have no use for the contents of these arrays. The default is 1, which will include the arrays.
+ * the `asDict()` method will combine the common values with their frequencies when constructing the dictionary. For instance, each list item returned in the `common_ttls` will actually be a dictionary containing two keys and their corresponding values: `value` which is the common value itself, and `freq` which is the frequency that value was seen.
+ * if you instead use `getNumericArray()` to access the "common" values from the flowtuple record, note that the array indexes for the arrays containing values and the arrays containing their corresponding frequencies are correlated. For instance, the frequency at index 0 of ATTR_FT4_COMMON_TTL_FREQS is the frequency for the TTL at index 0 in the ATTR_FT4_COMMON_TTLS array. 
+
 ## RSDOS
