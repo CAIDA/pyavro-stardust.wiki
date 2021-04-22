@@ -89,3 +89,37 @@ String Attribute Enum Type: `Flowtuple4AttributeStr`
  * if you instead use `getNumericArray()` to access the "common" values from the flowtuple record, note that the array indexes for the arrays containing values and the arrays containing their corresponding frequencies are correlated. For instance, the frequency at index 0 of ATTR_FT4_COMMON_TTL_FREQS is the frequency for the TTL at index 0 in the ATTR_FT4_COMMON_TTLS array. 
 
 ## RSDOS
+
+For more details on the DoS data format, https://github.com/CAIDA/corsaro3/wiki/DoS-Plugin
+
+Module: `pyavro_stardust.rsdos`
+
+Reader Class: `AvroRsdosReader`
+
+Record Class: `AvroRsdos`
+
+### Attributes
+
+Numeric Attribute Enum Type: `RsdosAttribute`
+
+
+| Attribute ID | Dict Key | Type | Notes |
+| ------------ | -------- | ---- | ----- |
+| ATTR_RSDOS_TIMESTAMP | `timestamp` | Numeric | The timestamp of the interval where this attack was observed |
+| ATTR_RSDOS_PACKET_LEN | `packet_len` | Numeric | The IP length of the first packet observed for this attack |
+| ATTR_RSDOS_TARGET_IP | `target_ip` | Numeric | The IP address of the assumed target of the attack, as a 32 bit integer |
+| ATTR_RSDOS_TARGET_PROTOCOL | `target_protocol` | Numeric | The transport protocol used to conduct the attack |
+| ATTR_RSDOS_ATTACKER_IP_CNT | `attacker_count` | Numeric | The number of unique IP addresses that "sent" attack traffic |
+| ATTR_RSDOS_ATTACK_PORT_CNT | `attack_port_count` | Numeric | The number of unique source ports used by the attackers |
+| ATTR_RSDOS_TARGET_PORT_CNT | `target_port_count` | Numeric | The number of unique ports on the target that observed this attack |
+| ATTR_RSDOS_ICMP_MISMATCHES | `icmp_mismatches` | Numeric | Number of ICMP address mismatches observed for this attack |
+| ATTR_RSDOS_BYTE_CNT | `byte_count` | Numeric | Number of bytes seen by the telescope as a result of this attack |
+| ATTR_RSDOS_PACKET_CNT | `packet_count` | Numeric | Number of packets seen by the telescope as a result of this attack |
+| ATTR_MAX_PPM_INTERVAL | `max_ppm_interval` | Numeric | Peak packets-per-minute observed for this attack + interval |
+| ATTR_RSDOS_START_TIME_SEC | `start_time_sec` | Numeric | Timestamp when the first attack packet was observed (in seconds since the epoch) |
+| ATTR_RSDOS_START_TIME_USEC | `start_time_usec` | Numeric | Timestamp when the first attack packet was observed (in microseconds since the start of the second) |
+| ATTR_RSDOS_LATEST_TIME_SEC | `latest_time_sec` | Numeric | Timestamp when the most recent attack packet was observed (in seconds since the epoch) |
+| ATTR_RSDOS_LATEST_TIME_USEC | `latest_time_usec` | Numeric | Timestamp when the most recent attack packet was observed (in microseconds since the start of the second) |
+
+### Notes
+ * RSDOS records also include a raw byte capture of the first packet observed for each attack. There is a method called `getRsdosPacketString()` in the `AvroRsdos` class that will return this packet as a Python `bytes` object. Also note that, due to an oversight on our part, the capture currently includes the corsaro-tag headers from our internal processing pipeline, which will need to be skipped to reach the original packet contents that were seen on the wire.
